@@ -59,12 +59,18 @@ do {
                       console.log(" / Dificultad: dificil");
                     }else console.log(" / no hay dificultad");
                     
-                    let opt = String(prompt("[E]ditar o [V]olver: "));
+                    let opt = String(prompt("[E]ditar, [B]orrar o [V]olver: ")).toLowerCase();
                     if (opt == "e") {
                       console.log("\nModificando tarea " + tareas.titulo[i]);
                       tareas.titulo[i] = String(prompt("Ingrese titulo: "));
                       tareas.estado[i] = String(prompt("Ingrese estado: "));
                       tareas.dificultad[i] = Number(prompt("Ingrese dificultad: "));
+                    }
+                    else if (opt == "b"){
+                    tareas.titulo[i]="";
+                    tareas.estado[i]="";
+                    tareas.dificultad[i]=0;
+                    console.log("tarea eliminada");
                     }
                     else console.log("Volviendo...");
                    } 
