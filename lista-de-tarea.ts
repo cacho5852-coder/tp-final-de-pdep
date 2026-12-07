@@ -1,6 +1,5 @@
 import promptSync from "prompt-sync";
 
-
 const prompt = promptSync();
 
 
@@ -27,56 +26,56 @@ do {
         ver_tarea = Number(prompt("> "));
 
         switch (ver_tarea) {
-          //
+          //TODAS LAS TAREAS CREADAS
           case 1:
-            id = Number(prompt("Ingrese ID de la tarea: "));
-            for (let i = 1; i < 5; i++) {
-              //VER TITULO
-              if (id == i) {
-                console.log("/ Titulo: " + tareas.titulo[i]);
-              //VER ESTADO
-              if (tareas.estado[i] == "pendiente") {
-                console.log("/ Estado: pendiente");
-              }
-              else if (tareas.estado[i] == "encurso") {
-                console.log("/ Estado: en curso");
-              }
-              else if (tareas.estado[i] == "terminado") {
-                console.log("/ Estado: terminado");
-              }
-              else console.log("/ no hay estado");
-              
-              //VER DIFICULTAD
-              if (tareas.dificultad[i] == 1) {
-                console.log("/ Dificultad: facil");
-              }
-              else if (tareas.dificultad[i] == 2) {
-                console.log("/ Dificultad: medio");
-              }
-              else if (tareas.dificultad[i] == 3) {
-                console.log("/ Dificultad: dificil");
-              }
-              else console.log("/ no hay dificultad");
-              
-              console.log("[E]ditar o [V]olver");
+            while (id != 6) {
+              console.log("\nMis tareas: ");
+              for (let i = 1; i <= 5; i++) {
+                console.log(i + ") " + tareas.titulo[i]);
+                }
+                //MIS TAREAS
+                id = Number(prompt("Eliga una tarea: "));
+                for (let i =1; i <= 5; i++) {
+                  if (id == i) {
+                    console.log("\nTarea elegida: " + tareas.titulo[i]);
 
-              let opt = String(prompt("> "));
-              if (opt == "e") {
-                tareas.titulo[i] = String(prompt("Ingrese Titulo:"));
-                tareas.estado[i] = String(prompt("Ingrese Estados(pendiente, encurso, terminado):"));
-                tareas.dificultad[i] = Number(prompt("Ingrese Dificultad([1]facil, [2]medio, [3]dificil):"));
-              }
-              else if (opt == "v") {
-                console.log("\n volviendo...");
-               }
-              }
-            }
-            break;
+                    if (tareas.estado[i] == "pendiente") {
+                      console.log(" / Estado: " + tareas.estado[i]);
+                    }
+                    else if (tareas.estado[i] == "encurso") {
+                      console.log(" / Estado: " + tareas.estado[i]);
+                    }
+                    else if (tareas.estado[i] == "terminado") {
+                      console.log(" / Estado: " + tareas.estado[i]);
+                    }else console.log(" / no hay estado");
+
+                    if (tareas.dificultad[i] == 1) {
+                      console.log(" / Dificultad: facil");
+                    }
+                    else if (tareas.dificultad[i] == 2) {
+                      console.log(" / Dificultad: medio");
+                    }
+                    else if (tareas.dificultad[i] == 3) {
+                      console.log(" / Dificultad: dificil");
+                    }else console.log(" / no hay dificultad");
+                    
+                    let opt = String(prompt("[E]ditar o [V]olver: "));
+                    if (opt == "e") {
+                      console.log("\nModificando tarea " + tareas.titulo[i]);
+                      tareas.titulo[i] = String(prompt("Ingrese titulo: "));
+                      tareas.estado[i] = String(prompt("Ingrese estado: "));
+                      tareas.dificultad[i] = Number(prompt("Ingrese dificultad: "));
+                    }
+                    else console.log("Volviendo...");
+                   } 
+                }
+            }  
+          break;
           
           //TAREAS PENDIENTE  
           case 2:
             console.log("\nTareas Pendientes:");
-            for (let i = 1; i < 5; i++) {
+            for (let i = 1; i <= 5; i++) {
               if (tareas.estado[i] == "pendiente") {
                 console.log(i + ") " + tareas.titulo[i] + ": " + tareas.estado[i]);
               }
@@ -87,7 +86,7 @@ do {
           //TAREAS ENCURSO
           case 3:
             console.log("\nTareas Encurso:");
-            for (let i = 1; i < 5; i++) {
+            for (let i = 1; i <= 5; i++) {
               if (tareas.estado[i] == "encurso") {
                 console.log(i + ") " + tareas.titulo[i] + ": " + tareas.estado[i]);
               }
@@ -98,7 +97,7 @@ do {
           //TAREAS TERMINADAS
           case 4:
             console.log("\nTareas Terminados:");
-            for (let i = 1; i < 5; i++) {
+            for (let i = 1; i <= 5; i++) {
               if (tareas.estado[i] == "terminado") {
                 console.log(i + ") " + tareas.titulo[i] + ": " + tareas.estado[i]);
               }
@@ -122,7 +121,7 @@ do {
     //crear tareas
       case 3:
          id = Number(prompt("Ingrese una Id del 1 al 5: "));
-        for (let i = 1; i < 5; i++) {
+        for (let i = 1; i <= 5; i++) {
          if (id == i) {
           tareas.titulo[i] = String(prompt("Ingrese Titulo:"));
           tareas.estado[i] = String(prompt("Ingrese Estados(pendiente, encurso, terminado):"));
