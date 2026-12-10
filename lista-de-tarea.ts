@@ -7,9 +7,16 @@ class tarea{
   public titulo = [""];
   public estado = [""];
   public dificultad = [3];
+  public fechaCreacion: (Date | null)[] = [];
+  public fechaVencimiento: (Date | null)[] = [];
 }
 const tareas = new tarea;
-
+function parsearFecha(texto: string): Date | null {
+  const [d, m, a] = texto.split("/").map(Number);
+  const f = new Date(a, m -1, d);
+  if (isNaN(f.getTime()) || f.getDate() !== d) return null;
+  return f;
+}
 let menu = 0;
 let id = 0;
 
@@ -21,8 +28,8 @@ do {
     //ver tarea
     case 1:
       let ver_tarea = 0;
-      while(ver_tarea != 4){
-        console.log("\nVer Tareas\n  [1]Mis tareas \n  [2]pendientes \n  [3]encurso \n  [4]terminado \n  [0]salir ");
+      while(ver_tarea != 5){
+        console.log("\nVer Tareas\n  [1]Mis tareas \n  [2]pendientes \n  [3]encurso \n  [4]terminado \n  [5]salir ");
         ver_tarea = Number(prompt("> "));
 
         switch (ver_tarea) {
@@ -58,6 +65,9 @@ do {
                     else if (tareas.dificultad[i] == 3) {
                       console.log(" / Dificultad: dificil");
                     }else console.log(" / no hay dificultad");
+                    console.log(" / Fecha de creacion: " + tareas.fechaCreacion[i]);
+                    console.log(" / Fecha de vencimiento: " + tareas.fechaVencimiento[i]);
+                    
                     
                     let opt = String(prompt("[E]ditar, [B]orrar o [V]olver: ")).toLowerCase();
                     if (opt == "e") {
@@ -65,11 +75,15 @@ do {
                       tareas.titulo[i] = String(prompt("Ingrese titulo: "));
                       tareas.estado[i] = String(prompt("Ingrese estado: "));
                       tareas.dificultad[i] = Number(prompt("Ingrese dificultad: "));
+                      tareas.fechaVencimiento[i] = parsearFecha(String(prompt("Ingrese vencimiento (dd/mm/aaaa): ")));                    
                     }
+                    //BORRAR TAREA
                     else if (opt == "b"){
                     tareas.titulo[i]="";
                     tareas.estado[i]="";
                     tareas.dificultad[i]=0;
+                    tareas.fechaCreacion[i] = null;
+                    tareas.fechaVencimiento[i] = null;
                     console.log("tarea eliminada");
                     }
                     else console.log("Volviendo...");
@@ -132,7 +146,9 @@ do {
           tareas.titulo[i] = String(prompt("Ingrese Titulo:"));
           tareas.estado[i] = String(prompt("Ingrese Estados(pendiente, encurso, terminado):"));
           tareas.dificultad[i] = Number(prompt("Ingrese Dificultad([1]facil, [2]medio, [3]dificil):"));
-         }
+          tareas.fechaCreacion[i] = new Date();
+          tareas.fechaVencimiento[i] = parsearFecha(String(prompt("Ingrese fecha de vencimiento (dd/mm/aaaa):")));
+        }
         }
         break;  
     default:
