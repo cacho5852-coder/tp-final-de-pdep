@@ -17,6 +17,10 @@ function parsearFecha(texto: string): Date | null {
   if (isNaN(f.getTime()) || f.getDate() !== d) return null;
   return f;
 }
+function estrellas(dificultad: number): string {
+  if (dificultad < 1 || dificultad > 3) return "sin dificultad";
+  return "★".repeat(dificultad) + "☆".repeat(3 - dificultad);
+}
 let menu = 0;
 let id = 0;
 
@@ -54,17 +58,9 @@ do {
                     }
                     else if (tareas.estado[i] == "terminado") {
                       console.log(" / Estado: " + tareas.estado[i]);
-                    }else console.log(" / no hay estado");
+                    }else console.log(" / no hay estado");                    
+                    console.log(" / Dificultad: " + estrellas(tareas.dificultad[i]));
 
-                    if (tareas.dificultad[i] == 1) {
-                      console.log(" / Dificultad: facil");
-                    }
-                    else if (tareas.dificultad[i] == 2) {
-                      console.log(" / Dificultad: medio");
-                    }
-                    else if (tareas.dificultad[i] == 3) {
-                      console.log(" / Dificultad: dificil");
-                    }else console.log(" / no hay dificultad");
                     console.log(" / Fecha de creacion: " + tareas.fechaCreacion[i]);
                     console.log(" / Fecha de vencimiento: " + tareas.fechaVencimiento[i]);
                     
